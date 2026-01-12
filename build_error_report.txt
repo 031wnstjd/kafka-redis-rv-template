@@ -1,0 +1,91 @@
+> Task :clean
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :api:clean
+> Task :redis-module:clean
+> Task :redis-module:processResources NO-SOURCE
+> Task :support:clean
+> Task :redis-module:check
+> Task :kafka-module:clean
+> Task :rv-module:clean
+> Task :kafka-module:processResources NO-SOURCE
+> Task :kafka-module:check
+> Task :rv-module:processResources NO-SOURCE
+> Task :rv-module:check
+> Task :api:processResources
+> Task :api:check
+> Task :jar
+> Task :assemble
+> Task :check
+> Task :build
+> Task :support:compileJava FROM-CACHE
+> Task :support:processResources NO-SOURCE
+> Task :support:classes UP-TO-DATE
+> Task :support:jar
+> Task :support:assemble
+> Task :support:check
+> Task :support:build
+> Task :kafka-module:compileJava FROM-CACHE
+> Task :kafka-module:classes UP-TO-DATE
+> Task :redis-module:compileJava FROM-CACHE
+> Task :redis-module:classes UP-TO-DATE
+> Task :rv-module:compileJava FROM-CACHE
+> Task :rv-module:classes UP-TO-DATE
+> Task :redis-module:jar
+> Task :rv-module:jar
+> Task :redis-module:assemble
+> Task :rv-module:assemble
+> Task :redis-module:build
+> Task :rv-module:build
+> Task :kafka-module:jar
+> Task :kafka-module:assemble
+> Task :kafka-module:build
+
+> Task :api:compileJava FAILED
+C:\study\kafka-redis-rv-multimodule\api\src\main\java\com\example\api\kafka\SampleKafkaProducer.java:6: error: package org.springframework.kafka.core does not exist
+import org.springframework.kafka.core.KafkaTemplate;
+                                     ^
+C:\study\kafka-redis-rv-multimodule\api\src\main\java\com\example\api\kafka\SampleKafkaProducer.java:21: error: cannot find symbol
+    public SampleKafkaProducer(KafkaTemplate<String, Object> kafkaTemplate) {
+                               ^
+  symbol:   class KafkaTemplate
+  location: class SampleKafkaProducer
+C:\study\kafka-redis-rv-multimodule\api\src\main\java\com\example\api\kafka\SampleKafkaConsumer.java:6: error: package org.apache.kafka.clients.consumer does not exist
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+                                        ^
+C:\study\kafka-redis-rv-multimodule\api\src\main\java\com\example\api\kafka\SampleKafkaConsumer.java:7: error: package org.springframework.kafka.annotation does not exist
+import org.springframework.kafka.annotation.KafkaListener;
+                                           ^
+C:\study\kafka-redis-rv-multimodule\api\src\main\java\com\example\api\kafka\SampleKafkaConsumer.java:8: error: package org.springframework.kafka.support does not exist
+import org.springframework.kafka.support.Acknowledgment;
+                                        ^
+C:\study\kafka-redis-rv-multimodule\api\src\main\java\com\example\api\kafka\SampleKafkaConsumer.java:33: error: cannot find symbol
+    public void listen(ConsumerRecord<String, SampleEvent> record, Acknowledgment ack) {
+                       ^
+  symbol:   class ConsumerRecord
+  location: class SampleKafkaConsumer
+C:\study\kafka-redis-rv-multimodule\api\src\main\java\com\example\api\kafka\SampleKafkaConsumer.java:33: error: cannot find symbol
+    public void listen(ConsumerRecord<String, SampleEvent> record, Acknowledgment ack) {
+                                                                   ^
+  symbol:   class Acknowledgment
+  location: class SampleKafkaConsumer
+C:\study\kafka-redis-rv-multimodule\api\src\main\java\com\example\api\kafka\SampleKafkaConsumer.java:28: error: cannot find symbol
+    @KafkaListener(
+     ^
+  symbol:   class KafkaListener
+  location: class SampleKafkaConsumer
+8 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':api:compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 6s
+17 actionable tasks: 13 executed, 4 from cache
